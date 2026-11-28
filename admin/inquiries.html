@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>詢價案件管理｜AURIX 奧銳</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav">
+    <a class="brand" href="/"><img src="/assets/logo.svg" width="38" height="38" alt="">AURIX 奧銳</a>
+    <button class="btn btn-secondary" type="button" id="logout" hidden>登出</button>
+  </div></header>
+  <main class="container admin-shell">
+    <h1>詢價案件管理</h1>
+    <p id="admin-status" class="form-status" role="status"></p>
+    <noscript>此頁需要 JavaScript。</noscript>
+    <form id="staff-login" class="card admin-login" hidden>
+      <h2>員工登入</h2>
+      <label>Email<input name="email" type="email" maxlength="254" autocomplete="username" required></label>
+      <label>密碼<input name="password" type="password" maxlength="256" autocomplete="current-password" required></label>
+      <button class="btn btn-primary">登入</button>
+    </form>
+    <form id="staff-invite" class="card admin-login" hidden>
+      <h2>設定員工密碼</h2>
+      <label>新密碼（至少 12 字元）<input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+      <button class="btn btn-primary">設定密碼</button>
+    </form>
+    <section id="admin-list" hidden>
+      <div id="admin-summary" class="admin-summary"></div>
+      <form id="admin-filter" class="card">
+        <h2>案件列表</h2>
+        <div class="admin-filter-fields">
+          <label>關鍵字<input type="search" name="search" maxlength="100" placeholder="案號、公司、聯絡人或 Email"></label>
+          <label>建立日（起）<input type="date" name="from"></label>
+          <label>建立日（迄）<input type="date" name="to"></label>
+          <label>狀態<select name="status"></select></label>
+          <label>產品分類<select name="project"></select></label>
+          <label>負責業務<select name="assigned"></select></label>
+          <label>追蹤日期<input type="date" name="follow"></label>
+        </div>
+        <div class="inquiry-actions"><button class="btn btn-primary">套用篩選</button><button class="btn btn-secondary" id="export" type="button" hidden>匯出 CSV</button></div>
+      </form>
+      <div class="admin-table-wrap" tabindex="0" aria-label="詢價案件列表">
+        <table><thead><tr><th scope="col">案件</th><th scope="col">公司</th><th scope="col">產品分類</th><th scope="col">狀態</th><th scope="col">負責業務</th><th scope="col">追蹤</th></tr></thead><tbody id="admin-rows"></tbody></table>
+      </div>
+      <div class="inquiry-actions" id="pagination"><button class="btn btn-secondary" type="button" id="page-back">上一頁</button><span id="page-number"></span><button class="btn btn-secondary" type="button" id="page-next">下一頁</button></div>
+    </section>
+    <section id="admin-detail" hidden>
+      <div class="inquiry-actions"><a href="/admin/inquiries" class="btn btn-secondary">返回案件列表</a><button class="btn btn-secondary" id="resend" type="button" hidden>重新寄送未完成通知</button></div>
+      <h2 id="case-heading" tabindex="-1"></h2>
+      <div class="admin-detail-grid">
+        <div class="card"><h3>詢價資料</h3><dl id="case-data"></dl></div>
+        <form id="case-editor" class="card">
+          <h3>業務追蹤</h3>
+          <div class="form-grid">
+            <label>狀態<select name="status" required></select></label>
+            <label>未成交原因<select name="loss_reason"></select></label>
+            <label>負責人<select name="assigned_to"></select></label>
+            <label>報價金額（新台幣）<input name="quotation_amount" type="number" min="0" max="9999999999.99" step="0.01"></label>
+            <label>預計成交日<input name="expected_close_date" type="date"></label>
+            <label>下次追蹤（台灣時間）<input name="next_follow_up_at" type="datetime-local"></label>
+          </div>
+          <button class="btn btn-primary">儲存案件</button>
+        </form>
+        <div class="card admin-activity">
+          <h3>聯繫及異動紀錄</h3>
+          <form id="case-contact"><label>聯繫內容<textarea name="note" rows="3" maxlength="2000" required></textarea></label><button class="btn btn-primary">新增聯繫紀錄</button></form>
+          <ol id="case-activity"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/assets/admin-inquiries.js" type="module"></script>
+</body>
+</html>

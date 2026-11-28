@@ -9,9 +9,74 @@
 <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="primary-navigation">選單</button>
 <div class="nav-links" id="primary-navigation">
 <a href="/uav-case">無人機箱</a><a href="/gcs-case">GCS地面站</a><a href="/mission-set">任務箱組</a><a href="/non-red-supply-chain">非紅供應鏈</a><a href="/oem-program">OEM專案</a><a href="/about">關於奧銳</a><a class="btn btn-primary" href="/inquiry">提交設備清單</a>
-</div></nav></header><main><section class="page-hero"><div class="container"><p class="breadcrumb"><a href="/">首頁</a> / 提交設備清單</p><span class="eyebrow">PROJECT INQUIRY</span><h1>提交設備清單</h1><p class="lead">先提供設備、配件、數量、運輸情境與需求時間；我們再判斷單箱、多箱或OEM批量方案。</p></div></section><section class="section"><div class="container content-grid"><article><form id="inquiry-form"><div class="honeypot" aria-hidden="true"><label>網站<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="form-grid"><label>公司／單位<input name="company" required maxlength="200" autocomplete="organization" placeholder="公司或專案單位"></label><label>聯絡人<input name="name" required maxlength="200" autocomplete="name" placeholder="姓名"></label><label>Email<input name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="name@company.com"></label><label>電話<input name="phone" maxlength="200" autocomplete="tel" inputmode="tel" placeholder="聯絡電話"></label><label>專案類型<select name="projectType"><option>UAV主機箱</option><option>GCS地面站箱</option><option>電池與配件管理箱</option><option>酬載設備箱</option><option>完整任務箱組</option><option>OEM批量專案</option></select></label><label>預估數量<input name="quantity" maxlength="200" placeholder="例如：樣品1套，後續30套"></label></div><label>設備與配件清單<textarea name="equipment" required maxlength="5000" placeholder="請列出品牌、型號、尺寸、重量、數量及需要一起收納的配件。"></textarea></label><label>使用環境與運輸方式<textarea name="environment" maxlength="3000" placeholder="例如：車載、海運、戶外部署、多人搬運、是否需要堆疊。"></textarea></label><label>預計需求時間<input name="deadline" maxlength="200" placeholder="例如：2026年10月完成樣品"></label><div><button class="btn btn-primary" type="submit">送出專案資料</button></div><p class="form-status" role="status" aria-live="polite"></p><p class="notice">正式送信需在 Vercel 設定 Resend 環境變數；未設定時頁面會提示改用 Email。</p></form></article><aside class="sidebar"><div class="card"><h3>提高評估準確度</h3><ul><li>設備六面照片</li><li>原廠尺寸與重量</li><li>完整配件清單</li><li>預估數量與交期</li><li>保密與來源文件要求</li></ul><p>檔案可於初次聯絡後，以受控方式提供。</p></div></aside></div></section></main><footer class="site-footer"><div class="container"><div class="footer-grid">
+</div></nav></header>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">首頁</a> / 企業詢價</p>
+      <h1>企業詢價</h1>
+      <p class="lead">提供採購與聯絡資訊，由 AURIX 協助評估設備箱、客製內襯與企業批量方案。</p>
+    </div>
+  </section>
+  <section class="section inquiry-section">
+    <div class="container content-grid">
+      <article class="card">
+        <noscript>請啟用 JavaScript 使用表單，或來信 <a href="mailto:aurix.cases@gmail.com">aurix.cases@gmail.com</a>。</noscript>
+        <form id="inquiry-form" hidden novalidate>
+          <ol class="inquiry-progress" aria-label="詢價步驟">
+            <li aria-current="step">1. 專案需求</li><li>2. 採購需求</li><li>3. 聯絡資料</li>
+          </ol>
+          <div class="honeypot" aria-hidden="true"><label>網站<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <fieldset class="inquiry-step">
+            <legend tabindex="-1">專案需求</legend>
+            <label>專案類型<select name="project" required></select></label>
+            <fieldset class="inquiry-options"><legend>服務項目（可複選）</legend><div id="service-options"></div></fieldset>
+          </fieldset>
+          <fieldset class="inquiry-step" hidden disabled>
+            <legend tabindex="-1">採購需求</legend>
+            <div class="form-grid">
+              <label>數量<select name="quantity" required></select></label>
+              <label>預計採購時間<select name="timeline" required></select></label>
+            </div>
+            <label>一般需求說明（選填）<textarea name="requirements" maxlength="2000" rows="5" aria-describedby="confidentiality"></textarea></label>
+          </fieldset>
+          <fieldset class="inquiry-step" hidden disabled>
+            <legend tabindex="-1">聯絡資料</legend>
+            <div class="form-grid">
+              <label>公司／機構名稱<input name="company" maxlength="160" autocomplete="organization" required></label>
+              <label>聯絡人<input name="contact" maxlength="100" autocomplete="name" required></label>
+              <label>職稱（選填）<input name="title" maxlength="100" autocomplete="organization-title"></label>
+              <label>Email<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+              <label>電話（選填）<input name="phone" type="tel" maxlength="60" autocomplete="tel"></label>
+            </div>
+            <label class="check-option"><input type="checkbox" name="consent" required><span>我已閱讀<a href="/privacy" target="_blank" rel="noopener">隱私權政策（另開視窗）</a>，並同意提供資料供專案評估及後續聯繫。</span></label>
+          </fieldset>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <div class="inquiry-actions">
+            <button class="btn btn-secondary" type="button" id="inquiry-back" hidden>上一步</button>
+            <button class="btn btn-primary" type="submit">下一步</button>
+          </div>
+        </form>
+        <section id="inquiry-success" hidden>
+          <h2 tabindex="-1">詢價已收到</h2>
+          <p>案件編號 <strong id="inquiry-number"></strong></p>
+          <p>專案類型 <strong id="inquiry-project"></strong></p>
+          <p>後續將由專人聯繫，確認設備與採購需求。來信時可附上案件編號。</p>
+          <div class="inquiry-actions"><a class="btn btn-primary" href="/">返回首頁</a><a class="btn btn-secondary" href="/#solutions">繼續瀏覽產品</a></div>
+        </section>
+      </article>
+      <aside><div class="card inquiry-help">
+        <h2>設備資料與聯繫</h2>
+        <p id="confidentiality">如涉及機密設備或特殊採購規格，請待專人聯繫並確認保密方式後，再提供相關資料。</p>
+        <p>可依設備與採購需求進行箱型及客製內襯評估，樣品費用與製作條件依正式報價為準。</p>
+        <a href="mailto:aurix.cases@gmail.com">aurix.cases@gmail.com</a>
+      </div></aside>
+    </div>
+  </section>
+</main><footer class="site-footer"><div class="container"><div class="footer-grid">
 <div><div class="brand"><img src="/assets/logo.svg" alt="" width="38" height="38"><span>奧銳任務箱<small>UAV &amp; DEFENSE MISSION CASE SYSTEMS</small></span></div><p>以 Pelican 全系列箱體為基礎，為無人機製造商、系統整合商與國防供應鏈打造客製任務箱組。</p></div>
 <div><h4>任務箱系統</h4><a href="/uav-case">UAV主機箱</a><a href="/gcs-case">GCS地面站箱</a><a href="/mission-set">完整任務箱組</a></div>
 <div><h4>企業專案</h4><a href="/non-red-supply-chain">非紅來源文件</a><a href="/oem-program">OEM批量專案</a><a href="/about">關於奧銳</a><a href="/inquiry">專案評估</a><a href="/articles">技術文章</a></div>
 <div><h4>聯絡</h4><a href="mailto:aurix.cases@gmail.com">aurix.cases@gmail.com</a><p>全台企業專案</p><p>上進勤利貿易有限公司</p><p><a href="tel:+886223015808">電話：02 2301 5808</a></p></div>
-</div><div class="footer-bottom"><span>© 2026 奧銳任務箱。保留所有權利。</span><span>非紅供應鏈聲明依各案 BOM 與來源文件為準。</span></div></div></footer><script src="/assets/app.js" defer></script></body></html>
+</div><div class="footer-bottom"><span>© 2026 奧銳任務箱。保留所有權利。</span><a href="/privacy">隱私權政策</a><span>非紅供應鏈聲明依各案 BOM 與來源文件為準。</span></div></div></footer>
+<script src="/assets/app.js" defer></script><script src="/assets/inquiry-form.js" type="module"></script></body></html>
