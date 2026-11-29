@@ -136,3 +136,24 @@ test('V2.0.2 product types save and can be filtered in the CRM', async () => {
     assert.equal(stored.landing_page, landing);
   }
 });
+
+test('preview sends to both configured mailboxes, never the submitted address', async () => {
+  const overrides = { INQUIRY_MODE: 'preview', INQUIRY_PREVIEW_EMAIL: 'preview-admin@example.invalid',
+    INQUIRY_PREVIEW_CUSTOMER_EMAIL: 'preview-customer@example.invalid' };
+  const original = Object.fromEntries(Object.keys(overrides).map(name => [name, process.env[name]]));
+  Object.assign(process.env, overrides);
+  try {
+    const submittedEmail = 'preview-input@example.invalid';
+    const res = await env.post('/api/inquiry', { ...form, email: submittedEmail, submissionKey: randomUUID() });
+    assert.equal(res.status, 201);
+    const { inquiryNo } = await res.json();
+    const mails = [...env.provider.mails.values()].filter(mail => mail.text.includes(inquiryNo));
+    assert.deepEqual(mails.map(mail => mail.to), [[overrides.INQUIRY_PREVIEW_EMAIL], [overrides.INQUIRY_PREVIEW_CUSTOMER_EMAIL]]);
+    assert.notEqual(mails[1].to[0], submittedEmail);
+  } finally {
+    for (const [name, value] of Object.entries(original)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  }
+});

@@ -28,8 +28,9 @@ Vercel deployment `dpl_FnKe2WWJNdEPJUJvnoB2eWKYkC5p`。
    `SUPABASE_PUBLISHABLE_KEY` 可接 publishable key 或既有 anon JWT。
    `INQUIRY_SECURITY_SECRET` 使用每個環境各自產生的高熵隨機值，至少 32 字元。
 3. Preview 值限定於目前整合分支；不可使用舊分支專屬的設定或 Production 的資料庫金鑰。
-   設定 `INQUIRY_MODE=preview` 及一個可控的 `INQUIRY_PREVIEW_EMAIL`。
-   兩種信件都寄到這個測試信箱。設定核准後才在 Production 使用 `INQUIRY_MODE=production`。
+   設定 `INQUIRY_MODE=preview`，管理通知寄至受控的 `INQUIRY_PREVIEW_EMAIL`，
+   客戶確認寄至受控的 `INQUIRY_PREVIEW_CUSTOMER_EMAIL`（未設定時沿用前者），永不使用表單輸入的地址寄信。
+   設定核准後才在 Production 使用 `INQUIRY_MODE=production`。
    Production 使用 `INQUIRY_TO_EMAIL` 與客戶填寫的 Email 分別寄送。兩個環境的 Supabase 設定必須隔離。
 4. 確認 Resend 寄件網域在後台顯示 Verified，`INQUIRY_FROM_EMAIL` 使用該網域，並以合成詢價確認兩封測試信實際抵達。
 5. 從案件詳細頁重送時，已成功交給 Resend 的收件對象會跳過。Resend 接受表示已受理寄送，
