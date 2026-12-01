@@ -127,6 +127,18 @@ input,select,textarea {
 input:focus,select:focus,textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(57,169,255,.12); }
 textarea { min-height:150px; resize:vertical; }
 .form-status { min-height:24px; color:var(--muted); font-size:14px; }
+.inquiry-section .content-grid { align-items:start; }
+.inquiry-card h2 { margin-top:0; }
+.inquiry-card [hidden] { display:none; }
+.inquiry-card a:not(.btn) { color:var(--accent-2); text-decoration:underline; overflow-wrap:anywhere; }
+.inquiry-consent { display:flex; align-items:flex-start; padding:6px 0; }
+.inquiry-consent input { width:20px; height:20px; margin:0; flex:none; accent-color:var(--accent); }
+.inquiry-privacy summary { color:var(--accent-2); cursor:pointer; }
+.inquiry-card #inquiry-success { padding-top:12px; border-top:1px solid var(--line); }
+.inquiry-analytics { position:fixed; bottom:12px; left:12px; right:12px; max-width:520px; z-index:35; background:#0d1c29; box-shadow:var(--shadow); }
+.inquiry-analytics > div { display:flex; gap:8px; flex-wrap:wrap; }
+.inquiry-analytics button,.inquiry-analytics-settings { color:inherit; }
+.inquiry-analytics-settings { border:0; background:none; cursor:pointer; text-decoration:underline; font:inherit; }
 .honeypot { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
 .site-footer { padding:54px 0 30px; border-top:1px solid var(--line); background:#050d14; }
 .footer-grid { display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:32px; }

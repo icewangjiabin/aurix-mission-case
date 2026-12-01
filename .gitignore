@@ -1,2 +1,6 @@
 .DS_Store
 .vercel
+node_modules/
+.env*
+!.env.example
+supabase/.temp/
