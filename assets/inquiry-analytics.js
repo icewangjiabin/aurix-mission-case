@@ -2,7 +2,16 @@ const consentKey = 'aurix-analytics-consent';
 const pages = new Set(['/', '/pelican', '/custom-foam', '/rack-case', '/uav-case', '/gcs-case', '/mission-set',
   '/non-red-supply-chain', '/oem-program', '/inquiry', '/articles', '/articles/uav-mission-case-design',
   '/articles/non-red-supply-chain-documents', '/about', '/pelican/protector', '/pelican/air',
-  '/pelican/storm', '/pelican/1510', '/pelican/1535', '/pelican/1560']);
+  '/pelican/storm', '/pelican/1510', '/pelican/1535', '/pelican/1560',
+  '/pelican/vault',
+  '/pelican/long-cases',
+  '/protective-cases',
+  '/guides/pelican-1510-vs-1535',
+  '/guides/pelican-series-comparison',
+  '/guides/protective-case-selection',
+  '/guides/ip-protection-ratings',
+  '/guides/american-protective-cases',
+  '/guides/custom-foam-selection']);
 const safePath = () => pages.has(location.pathname) ? location.pathname : '/';
 const pageLocation = () => location.origin + safePath();
 let measurementId;
