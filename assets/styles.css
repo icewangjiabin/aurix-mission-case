@@ -111,6 +111,7 @@ h3 { font-size:21px; line-height:1.35; margin:0 0 10px; }
 .page-hero h1 { font-size:clamp(38px,5vw,64px); }
 .breadcrumb { font-size:13px; color:var(--muted); }
 .content-grid { display:grid;grid-template-columns:1fr 320px;gap:50px;align-items:start; }
+.v22-resource-grid > article { min-width:0; }
 .sidebar { position:sticky;top:110px; }
 .sidebar .card { min-height:auto; }
 .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:18px; }
