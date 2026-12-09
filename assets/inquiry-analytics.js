@@ -4,6 +4,7 @@ const pages = new Set(['/', '/pelican', '/custom-foam', '/rack-case', '/uav-case
   '/articles/non-red-supply-chain-documents', '/about', '/pelican/protector', '/pelican/air',
   '/pelican/storm', '/pelican/1510', '/pelican/1535', '/pelican/1560',
   '/pelican/vault',
+  '/pelican/micro',
   '/pelican/long-cases',
   '/protective-cases',
   '/guides/pelican-1510-vs-1535',
