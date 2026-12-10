@@ -1,200 +1,115 @@
-const consentKey = 'aurix-analytics-consent';
-const pages = new Set(['/', '/pelican', '/custom-foam', '/rack-case', '/uav-case', '/gcs-case', '/mission-set',
-  '/non-red-supply-chain', '/oem-program', '/inquiry', '/articles', '/articles/uav-mission-case-design',
-  '/articles/non-red-supply-chain-documents', '/about', '/pelican/protector', '/pelican/air',
-  '/pelican/storm', '/pelican/1510', '/pelican/1535', '/pelican/1560',
-  '/pelican/vault',
-  '/pelican/micro',
-  '/pelican/long-cases',
-  // catalog:paths
-  '/pelican/0340',
-  '/pelican/0350',
-  '/pelican/0370',
-  '/pelican/0500',
-  '/pelican/0550',
-  '/pelican/0915',
-  '/pelican/0945',
-  '/pelican/1120',
-  '/pelican/1150',
-  '/pelican/1170',
-  '/pelican/1200',
-  '/pelican/1300',
-  '/pelican/1400',
-  '/pelican/1430',
-  '/pelican/1440',
-  '/pelican/1450',
-  '/pelican/1460',
-  '/pelican/1460tool',
-  '/pelican/1485',
-  '/pelican/1495',
-  '/pelican/1500',
-  '/pelican/1505',
-  '/pelican/1506',
-  '/pelican/1507',
-  '/pelican/1510m',
-  '/pelican/1525',
-  '/pelican/1550',
-  '/pelican/1555',
-  '/pelican/1556',
-  '/pelican/1557',
-  '/pelican/1560m',
-  '/pelican/1595',
-  '/pelican/1600',
-  '/pelican/1605',
-  '/pelican/1606',
-  '/pelican/1607',
-  '/pelican/1610m',
-  '/pelican/1615',
-  '/pelican/1620m',
-  '/pelican/1626',
-  '/pelican/1630',
-  '/pelican/1637',
-  '/pelican/1640',
-  '/pelican/1646',
-  '/pelican/1650',
-  '/pelican/1670',
-  '/pelican/1690',
-  '/pelican/1700',
-  '/pelican/1705',
-  '/pelican/1720',
-  '/pelican/1726',
-  '/pelican/1730',
-  '/pelican/1740',
-  '/pelican/1745',
-  '/pelican/1750',
-  '/pelican/1755',
-  '/pelican/1770',
-  '/pelican/1780',
-  '/pelican/bx135',
-  '/pelican/bx140r',
-  '/pelican/bx255',
-  '/pelican/bx50',
-  '/pelican/bx55s',
-  '/pelican/bx80',
-  '/pelican/bx85s',
-  '/pelican/bx90r',
-  '/pelican/cargo',
-  '/pelican/cr45',
-  '/pelican/cr90',
-  '/pelican/crate',
-  '/pelican/im2050',
-  '/pelican/im2075',
-  '/pelican/im2100',
-  '/pelican/im2200',
-  '/pelican/im2275',
-  '/pelican/im2300',
-  '/pelican/im2306',
-  '/pelican/im2370',
-  '/pelican/im2400',
-  '/pelican/im2435',
-  '/pelican/im2450',
-  '/pelican/im2500',
-  '/pelican/im2600',
-  '/pelican/im2620',
-  '/pelican/im2700',
-  '/pelican/im2720',
-  '/pelican/im2750',
-  '/pelican/im2875',
-  '/pelican/im2950',
-  '/pelican/im2975',
-  '/pelican/im3075',
-  '/pelican/im3100',
-  '/pelican/im3200',
-  '/pelican/im3220',
-  '/pelican/im3300',
-  '/pelican/im3410',
-  '/pelican/large-transport',
-  '/pelican/m40',
-  '/pelican/m50',
-  '/pelican/m60',
-  '/pelican/v100c',
-  '/pelican/v200c',
-  '/pelican/v300c',
-  '/pelican/v525',
-  '/pelican/v550',
-  '/pelican/v600',
-  // end:paths
-  '/protective-cases',
-  '/guides/pelican-1510-vs-1535',
-  '/guides/pelican-series-comparison',
-  '/guides/protective-case-selection',
-  '/guides/ip-protection-ratings',
-  '/guides/american-protective-cases',
-  '/guides/custom-foam-selection']);
-const safePath = () => pages.has(location.pathname) ? location.pathname : '/';
-const pageLocation = () => location.origin + safePath();
-let measurementId;
-let started = false;
-const tracked = new Set();
-let fallbackChoice;
-function preference() {
-  try { return localStorage.getItem(consentKey) ?? fallbackChoice; } catch { return fallbackChoice; }
-}
+// The first-party head module runs before any Google script. No JS = no tracking.
+const container = 'GTM-PRS4QXB8';
+const destination = 'G-BM92FLQ73B'; // opt-out flag only; GA4 is configured in GTM.
+const preferenceKey = 'aurix-analytics-consent';
+const production = 'https://aurix.com.tw';
+const preview = /^aurix-mission-case-[a-z0-9-]+-taioan\.vercel\.app$/.test(location.hostname);
+const canonical = document.querySelector('link[rel="canonical"]')?.href;
+const page = canonical && new URL(canonical);
+const publicPage = page?.origin === production && !page.search && !page.hash &&
+  page.pathname === location.pathname && !document.querySelector('meta[name="robots"][content*="noindex" i]');
+const safeLocation = publicPage ? production + page.pathname : '';
+const adsDenied = { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' };
+let loaded = false;
+let choice;
+let startSent = false;
+const leads = new Set();
 
+function read(storage, key) { try { return window[storage].getItem(key); } catch { return null; } }
+function save(storage, key, value) { try { window[storage].setItem(key, value); } catch {} }
+function preference() { return choice ?? read('localStorage', preferenceKey); }
+// Protected Preview sessions require the tester to open Tag Assistant and opt in.
+// Ordinary preview visits, local files, unknown routes and other hosts never send hits.
+if (preview && /^\d{8,16}$/.test(new URLSearchParams(location.search).get('gtm_debug') || '')) {
+  save('sessionStorage', 'aurix-gtm-debug', '1');
+}
+const eligible = Boolean(publicPage && (location.origin === production ||
+  (location.protocol === 'https:' && preview && read('sessionStorage', 'aurix-gtm-debug') === '1')));
+const allowed = () => eligible && preference() === 'allow';
+function command() { window.dataLayer.push(arguments); }
 function start() {
-  if (!measurementId || preference() !== 'allow') return;
-  window['ga-disable-' + measurementId] = false;
-  if (started) return;
-  started = true;
+  if (!allowed()) return;
+  window['ga-disable-' + destination] = false;
+  if (loaded) return;
+  loaded = true;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag('js', new Date());
-  window.gtag('config', measurementId, {
-    send_page_view: false, page_location: pageLocation(), page_referrer: '',
-    allow_google_signals: false, allow_ad_personalization_signals: false
-  });
-  window.gtag('event', 'page_view', { page_location: pageLocation(), page_referrer: '' });
-  const script = document.createElement('script');
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
-  script.referrerPolicy = 'no-referrer';
-  script.async = true;
-  document.head.append(script);
+  command('consent', 'default', { ...adsDenied, analytics_storage:'denied' });
+  command('set', { page_location:safeLocation, page_referrer:'', user_data:{},
+    allow_google_signals:false, allow_ad_personalization_signals:false,
+    ...(preview ? { debug_mode:true } : {}) });
+  window.dataLayer.push({ aurix_page_location:safeLocation, aurix_page_referrer:'' });
+  command('consent', 'update', { ...adsDenied, analytics_storage:'granted' });
+  // Google's web container head installation, delayed for basic consent.
+  command('js', new Date());
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.referrerPolicy = 'no-referrer';
+  tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + container;
+  document.head.append(tag);
 }
-
+function setPreference(value, persist = true) {
+  if (!['deny','allow'].includes(value)) return;
+  choice = value;
+  if (persist) save('localStorage', preferenceKey, value);
+  if (value === 'allow') {
+    if (loaded) command('consent','update',{ ...adsDenied, analytics_storage:'granted' });
+    start();
+  } else {
+    window['ga-disable-' + destination] = true;
+    if (loaded) command('consent','update',{ ...adsDenied, analytics_storage:'denied' });
+  }
+}
 function showPreferences() {
   if (document.querySelector('.inquiry-analytics')) return;
   const panel = document.createElement('aside');
   panel.className = 'card inquiry-analytics';
   panel.setAttribute('aria-label', '網站分析偏好');
-  panel.innerHTML = '<p>是否允許以 Google Analytics 了解網站使用情況？此設定不影響詢價。</p><div><button type="button" class="btn btn-primary" data-value="allow">允許分析</button><button type="button" class="btn btn-secondary" data-value="deny">拒絕分析</button></div>';
-  panel.addEventListener('click', event => {
-    const value = event.target.closest('button')?.dataset.value;
+  panel.innerHTML = '<p>是否允許使用 Google Analytics 分析頁面瀏覽、聯絡點擊與詢價成效？不會傳送您填寫的聯絡資料或需求。拒絕不影響詢價，且可隨時在頁尾更改。</p><div><button type="button" class="btn btn-primary" data-value="allow">允許分析</button><button type="button" class="btn btn-secondary" data-value="deny">拒絕分析</button></div>';
+  panel.addEventListener('click', e => {
+    const value = e.target.closest('button')?.dataset.value;
     if (!value) return;
-    fallbackChoice = value;
-    try { localStorage.setItem(consentKey, value); } catch {}
-    window['ga-disable-' + measurementId] = value !== 'allow';
-    start();
+    setPreference(value);
     panel.remove();
   });
   document.body.append(panel);
 }
-
-const config = fetch('/api/site-config', { cache: 'no-store' })
-  .then(response => response.ok ? response.json() : null)
-  .then(result => {
-    measurementId = result?.measurementId;
-    if (!/^G-[A-Z0-9]{4,20}$/.test(measurementId || '')) return;
-    const footer = document.querySelector('.footer-bottom');
-    if (footer) {
-      const preferences = document.createElement('button');
-      preferences.type = 'button';
-      preferences.className = 'inquiry-analytics-settings';
-      preferences.textContent = '網站分析偏好';
-      preferences.addEventListener('click', showPreferences);
-      footer.append(preferences);
+function emit(name) {
+  if (!loaded || !allowed()) return false;
+  // Never pass an element, href, form value, raw URL, referrer or inquiry reference.
+  window.dataLayer.push({ event:name, aurix_page_location:safeLocation });
+  return true;
+}
+export function trackInquiry(reference) {
+  if (!allowed() || !loaded || !/^AQ-[A-F0-9]{12}$/.test(reference) || leads.has(reference)) return;
+  const key = 'aurix-simple-lead-' + reference;
+  if (read('sessionStorage', key)) return;
+  leads.add(reference);
+  save('sessionStorage', key, '1');
+  emit('generate_lead');
+}
+if (publicPage && (location.origin === production || preview)) {
+  const footer = document.querySelector('.footer-bottom');
+  if (footer) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'inquiry-analytics-settings';
+    button.textContent = '網站分析偏好';
+    button.addEventListener('click', showPreferences);
+    footer.append(button);
+  }
+  window.addEventListener('storage', e => {
+    if (e.key === preferenceKey || e.key === null) setPreference(e.newValue === 'allow' ? 'allow' : 'deny', false);
+  });
+  if (!['allow','deny'].includes(preference())) showPreferences();
+  start();
+  document.addEventListener('focusin', e => {
+    if (!startSent && e.target.matches('#inquiry-form :is(input,select,textarea):not([name="website"]):not([type="hidden"])')) {
+      startSent = emit('inquiry_start');
     }
-    if (!preference()) showPreferences();
-    start();
-  }).catch(() => {});
-
-export async function trackInquiry(reference) {
-  await config;
-  if (!started || preference() !== 'allow' || tracked.has(reference)) return;
-  try {
-    if (sessionStorage.getItem('aurix-simple-lead-' + reference)) return;
-    sessionStorage.setItem('aurix-simple-lead-' + reference, '1');
-  } catch {}
-  tracked.add(reference);
-  // Never send identifying/contact data, free text, URL parameters, or the inquiry reference.
-  window.gtag('event', 'generate_lead', { page_location: pageLocation(), page_referrer: '' });
+  });
+  document.addEventListener('click', e => {
+    const anchor = e.target.closest?.('a[href]');
+    if (anchor?.protocol === 'mailto:') emit('click_email');
+    if (anchor?.protocol === 'tel:') emit('click_phone');
+  }, true);
 }

@@ -53,6 +53,7 @@ function frame(path,title,description,crumb,trail,img,body,product){
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
+  <script type="module" src="/assets/inquiry-analytics.js"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
@@ -251,9 +252,4 @@ save('pelican.html',insert(insert(hub,'cards',cards),'models',modelIndex()));
 const sitemap=read('sitemap.xml');
 const urls=additional.sort().map(p=>`  <url><loc>${site+p}</loc></url>`).join('\n');
 save('sitemap.xml',insert(sitemap,'urls',urls));
-const analytics='assets/inquiry-analytics.js';
-const list=additional.map(p=>`  '${p}',`).join('\n');
-const js=read(analytics);
-assert(js.includes('// catalog:paths'));
-save(analytics,js.replace(/\/\/ catalog:paths[\s\S]*?\/\/ end:paths/,`// catalog:paths\n${list}\n  // end:paths`));
 console.log(`${all.length} verified products, ${all.filter(entry).length} detail pages, ${additional.length} new routes.`);
