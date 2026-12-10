@@ -1,0 +1,12 @@
+name: Public page tracking coverage
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/install-analytics.mjs
+      - run: node scripts/build-catalog.mjs --check
+      - run: node --test tests/simple-inquiry.test.mjs tests/analytics.test.mjs
