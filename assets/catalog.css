@@ -14,13 +14,13 @@
 .ax-compare th, .ax-compare td { font-size:14px; padding:13px 12px; white-space:nowrap; }
 .ax-compare th small { display:block; color:var(--muted); }
 .ax-compare td:nth-child(6) { min-width:110px; white-space:normal; }
-.ax-compare tbody tr:hover, .ax-results a:hover { background:#142c41; }
+.ax-compare tbody tr:hover, .ax-results a:hover { background:#193B60; }
 .ax-inline { padding:18px 0; border-top:1px solid var(--line); }
 .ax-inline summary { cursor:pointer; font-weight:750; color:var(--accent-2); padding-block:8px; }
 .ax-inline[open] summary { margin-bottom:15px; }
 .ax-filter { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) auto; gap:16px; align-items:end; }
 .ax-filter label { display:grid; min-width:0; gap:6px; color:var(--muted); }
-.ax-filter input, .ax-filter select { margin:0; width:100%; min-width:0; min-height:48px; padding:10px; color:var(--text); background:var(--surface); border:1px solid #526577; border-radius:10px; font:inherit; }
+.ax-filter input, .ax-filter select { margin:0; width:100%; min-width:0; min-height:48px; padding:10px; color:var(--text); background:var(--surface); border:1px solid #7790AC; border-radius:10px; font:inherit; }
 .ax-results { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 24px; }
 .ax-results a { display:grid; gap:4px; padding:14px 6px; border-top:1px solid var(--line); color:var(--accent-2); }
 .ax-results span { color:#bccddc; font-size:14px; }
@@ -48,3 +48,17 @@
   .ax-results a { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; }
   .v21-brand-band .ax-scene picture { flex-basis:100px; }
 }
+
+/* V2.6 catalog workspace */
+#models { background: #F1F4F7; color: #071D40; --line: #D4DEE8; --text: #071D40; --muted: #43566E; --accent-2: #193B60; --surface: #FFFFFF; }
+#models p { color: #43566E; }
+#models .ax-filter { background: #FFFFFF; border: 1px solid #D4DEE8; border-radius: 12px; padding: 20px; }
+#models .ax-filter input, #models .ax-filter select { background: #F8FAFC; color: #071D40; border: 1px solid #A9BACB; color-scheme: light; }
+#models .ax-filter .btn-secondary { color: #193B60; border-color: #98ACC2; background: #FFF; }
+#models .ax-filter .btn-secondary:hover { color: #071D40; background: #E3EAF2; border-color: #193B60; }
+#models .ax-results a { color: #193B60; }
+#models .ax-results a:hover { background: #E4EBF3; }
+#models .ax-results span { color: #43566E; }
+#models :focus-visible { outline-color: #193B60; }
+.table-wrap.ax-compare tbody tr:hover td { background: #E3EBF5; }
+@media(max-width:450px) { #models .ax-filter { padding: 14px; } }
