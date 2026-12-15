@@ -65,8 +65,9 @@ function frame(path,title,description,crumb,trail,img,body,product){
   <meta property="og:url" content="${site+path}">
   <meta property="og:image" content="${site+img.src}">
   <meta property="og:image:alt" content="${esc(img.alt)}">
-  <meta name="theme-color" content="#071019">
-  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#071D40">
+  <link rel="icon" href="/assets/aurix-favicon.png" type="image/png" sizes="128x128">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/styles.css">
   <link rel="stylesheet" href="/assets/catalog.css">
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}</script>
@@ -202,23 +203,42 @@ function newSeries(k){
   return frame(catPath(k),h1+'規格比較｜AURIX 奧銳',`比較 Pelican ${name} ${heading}的內外尺寸、重量、輪組與防護條件。${lead}`,name,[],hero.product_images[0],{h1,lead,content});
 }
 function modelIndex(){
+  // Editorial starting points already present on the site; no sales-rank claims.
+  const startKeys=['1510','1535','1560','im2500','im2600','1500','0915','1650','1755','bx80','cr45','v600'];
+  const ordered=[...startKeys.map(k=>byKey.get(k)).filter(Boolean),...all.filter(x=>!startKeys.includes(x.slug))];
+  assert.equal(new Set(ordered.map(x=>x.slug)).size,all.length);
   return `<section class="section ax-model" id="models"><div class="container">
-    <h2>按型號查規格</h2><p>以箱內最長邊分組，尺寸為公分。長型與大型運輸為跨系列分類，型號只列一次。</p>
+    <div class="ax-catalog-intro"><h2>看箱型，找規格</h2><p>從產品外觀與內部尺寸開始，依系列、長度及輪組篩選。實際裝載仍需預留內襯與取件空間。</p></div>
     <div class="ax-filter" hidden>
-      <label>系列或箱型<select id="ax-series"><option value="">全部</option>${Object.entries(groups).map(([k,[s]])=>`<option value="${k}">${s}</option>`).join('')}</select></label>
-      <label>型號搜尋<input id="ax-query" type="search" placeholder="例如 1535 或 iM2500" maxlength="32"></label>
+      <label>系列或箱型<select id="ax-series"><option value="">全部系列</option>${Object.entries(groups).map(([k,[s]])=>`<option value="${k}">${s}</option>`).join('')}</select></label>
+      <label>型號或用途<input id="ax-query" type="search" placeholder="例如 1535、量測儀器" maxlength="64"></label>
       <label>內部最長邊<select id="ax-size"><option value="">全部長度</option><option value="s">小於 35 cm</option><option value="m">35 至未滿 60 cm</option><option value="l">60 cm 以上</option></select></label>
       <label>輪組<select id="ax-wheel"><option value="">全部配置</option><option>有</option><option>無</option><option>選配</option><option>待確認</option></select></label>
       <button type="button" class="btn btn-secondary" id="ax-reset">清除篩選</button>
     </div>
-    <p role="status" id="ax-count">共 ${all.length} 個型號</p>
-    <div class="ax-results">${all.map(x=>{
-      const len=Math.max(...x.interior_dimensions.cm);
-      return `<a href="${url(x)}" data-key="${x.slug}" data-category="${x.categories.join(' ')}" data-size="${len<35?'s':len<60?'m':'l'}" data-wheel="${x.wheels??'待確認'}"><strong>${x.model} ${x.series}</strong><span>${dim(x.interior_dimensions)} cm</span></a>`;
+    <div class="ax-catalog-toolbar">
+      <p role="status" aria-live="polite" aria-atomic="true" id="ax-count">共 ${all.length} 款型號</p>
+      <div class="ax-view-switch" role="group" aria-label="型號顯示方式" hidden>
+        <button type="button" data-catalog-view="grid" aria-pressed="true" aria-controls="ax-model-results">圖片</button>
+        <button type="button" data-catalog-view="list" aria-pressed="false" aria-controls="ax-model-results">清單</button>
+      </div>
+    </div>
+    <div class="ax-results ax-product-grid" id="ax-model-results" data-view="grid">${ordered.map(x=>{
+      const len=Math.max(...x.interior_dimensions.cm),img=x.product_images[0];
+      const thumb=img.mobile||img.src,iw=img.mobile?640:img.width,ih=img.mobile?480:img.height;
+      const search=[x.brand,x.product_name,x.slug,x.model,x.series,x.application].join(' ').normalize('NFKC').toLowerCase().replace(/[\s-]/g,'');
+      return `<article class="ax-product-card" data-key="${x.slug}" data-search="${esc(search)}" data-category="${x.categories.join(' ')}" data-size="${len<35?'s':len<60?'m':'l'}" data-wheel="${x.wheels??'待確認'}" aria-labelledby="model-card-${x.slug}">
+      <a class="ax-product-media" href="${url(x)}" aria-label="查看 Pelican ${esc(x.model)} 規格"><img src="${thumb}" alt="${esc(img.alt)}" width="${iw}" height="${ih}" loading="lazy" decoding="async"></a>
+      <div class="ax-product-body"><span class="ax-product-series">${esc(x.series)}</span><h3 id="model-card-${x.slug}"><a href="${url(x)}">Pelican ${esc(x.model)}</a></h3><p class="ax-product-application">${esc(x.application)}</p>
+        <dl class="ax-product-facts"><div><dt>內尺寸（cm）</dt><dd>${dim(x.interior_dimensions)}</dd></div><div><dt>空箱重量</dt><dd>${qty(x.empty_weight)}</dd></div><div><dt>輪組</dt><dd>${x.wheels??'待確認'}</dd></div></dl>
+        <a class="ax-product-link" href="${url(x)}" aria-label="查看 Pelican ${esc(x.model)} 規格">查看規格 <span aria-hidden="true">→</span></a>
+      </div></article>`;
     }).join('\n')}</div>
+    <div class="ax-empty" id="ax-empty" hidden><p>沒有符合的型號，請放寬條件。</p><button type="button" class="btn btn-secondary" data-catalog-reset>清除全部篩選</button></div>
+    <div class="ax-more-wrap" id="ax-more-wrap" hidden><button class="btn btn-secondary" id="ax-more" type="button" aria-controls="ax-model-results">顯示更多型號</button></div>
+    <p class="notice ax-catalog-note">內尺寸依長 × 寬 × 深排列，空箱重量不含泡棉。照片為產品示意，配置及規格以個別型號資料為準。</p>
   </div></section>`;
 }
-
 const cargoScene="<figure class=\"ax-scene\"><picture><source media=\"(max-width: 700px)\" srcset=\"/assets/images/catalog/cargo-truck-storage-mobile.webp\" width=\"640\" height=\"428\"><img src=\"/assets/images/catalog/cargo-truck-storage.webp\" width=\"1200\" height=\"803\" alt=\"車斗內的設備箱與工具取放空間\" loading=\"lazy\" decoding=\"async\"></picture><figcaption>車斗內的設備箱與工具取放空間｜應用情境示意，非交付案例。</figcaption></figure>";
 function insert(s,part,value){
   const start=`<!-- catalog:${part} -->`,end=`<!-- /catalog:${part} -->`;
