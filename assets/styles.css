@@ -699,3 +699,7 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 .inquiry-analytics:hover { transform: none; border-color: #526D91; }
 .inquiry-analytics p { font-size: 14px; line-height: 1.65; margin: 0 0 12px; }
 @media (max-width: 620px) { .inquiry-analytics { padding: 14px 16px; } }
+
+/* Explicit contrast for catalog descriptions originally styled for dark backgrounds. */
+#series .lead, #pelican-series .lead { color: #43566E; }
+@media (max-width: 700px) { .pelican-hero-copy h1 { text-wrap: balance; } }
