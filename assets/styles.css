@@ -552,3 +552,35 @@ figure { margin: 0; }
   .system-equation { grid-template-columns: 1fr; }
   .system-equation .result { grid-column: auto; }
 }
+
+/* AURIX official artwork, shared across all static pages. */
+.brand > img[src="/assets/logo.svg"] {
+  content: url("/assets/aurix-logo.webp");
+  width: 84px;
+  height: auto;
+  aspect-ratio: 640 / 489;
+  flex: 0 0 84px;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #fff;
+}
+.brand > span { font-size: 0; line-height: 1.35; }
+.brand > span > small {
+  font-size: 10px;
+  letter-spacing: .06em;
+  max-width: 142px;
+  line-height: 1.45;
+}
+.site-footer .brand > img[src="/assets/logo.svg"] {
+  width: 108px;
+  flex-basis: 108px;
+}
+.site-header .brand { flex-shrink: 0; }
+@media (max-width: 620px) {
+  .site-header .brand > img[src="/assets/logo.svg"] {
+    width: 76px;
+    flex-basis: 76px;
+  }
+  .site-header .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .site-footer .brand > span > small { display: block; }
+}
